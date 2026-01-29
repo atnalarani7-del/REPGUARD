@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepGuard Technologies | Advanced CyberSecurity Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.4);
+            --bg-dark: #020617;
+            --card-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Background Effects */
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, #1e40af33 0%, transparent 70%);
+        }
+
+        .cyber-grid {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px -10px var(--primary-glow);
+        }
+
+        .glow-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 20px 2px var(--primary-glow);
+            transform: scale(1.02);
+        }
+
+        /* Stats Counter Animation */
+        .stat-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .graph-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .floating-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="cyber-grid">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-shield-halved text-blue-500 text-2xl"></i>
+                <span class="text-xl font-extrabold tracking-tighter">REPGUARD<span class="text-blue-500">.</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#services" class="text-sm font-medium hover:text-blue-400 transition-colors">Capabilities</a>
+                <a href="#approach" class="text-sm font-medium hover:text-blue-400 transition-colors">Approach</a>
+                <a href="#clients" class="text-sm font-medium hover:text-blue-400 transition-colors">Clients</a>
+                <button class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-lg text-sm font-bold glow-button">
+                    Contact Expert
+                </button>
+            </div>
+
+            <div class="md:hidden">
+                <button id="mobileMenuBtn"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-40 pb-24 hero-gradient overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">January 2026 Edition</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-6">
+                        Transforming Security with <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Graph Theory</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Next-generation proactive defense. We protect your physical, digital, and virtual worlds through intelligent Cybersecurity As a Service.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold glow-button flex items-center justify-center gap-2">
+                            Request Risk Audit <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                        <button class="border border-slate-700 hover:bg-slate-800 text-white px-8 py-4 rounded-xl font-bold transition-all">
+                            View Case Studies
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 relative hidden lg:block">
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <!-- Abstract Security Visual -->
+                        <div class="absolute inset-0 border-2 border-blue-500/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                        <div class="absolute inset-10 border border-blue-400/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-shield-virus text-[160px] text-blue-500/20"></i>
+                        </div>
+                        <div class="graph-dot top-0 left-1/2"></div>
+                        <div class="graph-dot bottom-1/4 right-0"></div>
+                        <div class="graph-dot top-1/3 left-0"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-32 border-t border-slate-800 pt-16">
+                <div class="stat-item">
+                    <div class="text-4xl font-extrabold mb-2">500+</div>
+                    <div class="text-slate-500 text-xs uppercase tracking-widest font-bold">Vulns Identified</div>
+                </div>
+                <div class="stat-item" style="transition-delay: 0.1s;">
+                    <div class="text-4xl font-extrabold mb-2 text-blue-500">24%</div>
+                    <div class="text-slate-500 text-xs uppercase tracking-widest font-bold">Critical Severity</div>
+                </div>
+                <div class="stat-item" style="transition-delay: 0.2s;">
+                    <div class="text-4xl font-extrabold mb-2">98%</div>
+                    <div class="text-slate-500 text-xs uppercase tracking-widest font-bold">Remediation Rate</div>
+                </div>
+                <div class="stat-item" style="transition-delay: 0.3s;">
+                    <div class="text-4xl font-extrabold mb-2 text-cyan-400">24/7</div>
+                    <div class="text-slate-500 text-xs uppercase tracking-widest font-bold">Active Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Capability Section -->
+    <section id="services" class="py-32 relative bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 text-center md:text-left">
+                <h2 class="text-sm font-bold text-blue-500 uppercase tracking-[0.2em] mb-4">Our Capability</h2>
+                <h3 class="text-3xl md:text-5xl font-extrabold">Full-Spectrum Cyber Defense</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card p-10 rounded-3xl">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fas fa-magnifying-glass-chart text-blue-500 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Assessment & Audit</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Comprehensive penetration testing across Cloud, API, and Mobile infrastructure to identify critical weaknesses.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> API PenTest</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Cloud Security Review</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Mobile App Assessment</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card p-10 rounded-3xl border-blue-500/30">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fas fa-tower-broadcast text-blue-500 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Managed & Continuous</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">24/7 Managed Detection & Response (MDR) services paired with continuous threat intelligence lookups.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> MDR Services</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Reputation Management</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Content TakeDown</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card p-10 rounded-3xl">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i class="fas fa-user-tie text-blue-500 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">vCISO & Compliance</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Strategic security leadership and global compliance alignment (ISO) for growing enterprises.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> ISO / Compliance Audit</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Strategic Governance</li>
+                        <li class="flex items-center text-xs text-slate-300"><i class="fas fa-circle-check text-blue-500 mr-2"></i> Hardening & Monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="py-24 overflow-hidden border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <h4 class="text-center text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mb-12">Trusted By Global Innovators</h4>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all">
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-tighter">FEEMONK</span>
+                    <span class="text-[8px] uppercase tracking-widest mt-1">Education Fintech</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-tighter">DOCTUTORIALS</span>
+                    <span class="text-[8px] uppercase tracking-widest mt-1">Medical EdTech</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-tighter">ORBICULAR</span>
+                    <span class="text-[8px] uppercase tracking-widest mt-1">Pharma Giant</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-tighter">RE-SUSTAINABILITY</span>
+                    <span class="text-[8px] uppercase tracking-widest mt-1">Ramky Group</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-xl font-bold tracking-tighter">BTP ICON</span>
+                    <span class="text-[8px] uppercase tracking-widest mt-1">Singapore Fintech</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section class="py-32">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-[48px] p-12 md:p-24 text-center relative overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 opacity-10 floating-lines cyber-grid"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-8">Secure Your Infrastructure Today</h2>
+                    <p class="text-blue-100 text-lg mb-12 max-w-xl mx-auto opacity-80">
+                        Join the proactive defense revolution. Schedule a pre-engagement workshop with our specialists.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="mailto:info@repguard.com" class="bg-white text-blue-700 px-10 py-5 rounded-2xl font-bold hover:bg-blue-50 transition-all shadow-xl">
+                            Request Quote
+                        </a>
+                        <button class="bg-blue-900/40 text-white border border-blue-400/20 px-10 py-5 rounded-2xl font-bold backdrop-blur-sm hover:bg-blue-900/60 transition-all">
+                            Speak to vCISO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 pt-24 pb-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-8">
+                        <i class="fas fa-shield-halved text-blue-500 text-2xl"></i>
+                        <span class="text-xl font-extrabold tracking-tighter">REPGUARD<span class="text-blue-500">.</span></span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm mb-8 leading-relaxed">
+                        RepGuard Technologies Pvt Ltd specializes in proactive cyber defense strategies powered by graph theory, ensuring resilient infrastructures in an ever-evolving threat landscape.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:border-blue-500 transition-colors text-slate-500 hover:text-blue-500"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:border-blue-500 transition-colors text-slate-500 hover:text-blue-500"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold text-sm uppercase tracking-widest mb-6">Expertise</h5>
+                    <ul class="space-y-4 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-blue-500">Threat Modelling</a></li>
+                        <li><a href="#" class="hover:text-blue-500">API Security</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Cloud PenTesting</a></li>
+                        <li><a href="#" class="hover:text-blue-500">Red Teaming</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-sm uppercase tracking-widest mb-6">Contact</h5>
+                    <ul class="space-y-4 text-sm text-slate-500 font-medium">
+                        <li>India | Singapore</li>
+                        <li class="text-slate-300">solutions@repguard.tech</li>
+                        <li>Support: 24/7 Enabled</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center text-xs text-slate-600 gap-4">
+                <p>© 2026 RepGuard Technologies Pvt Ltd. Protected by RepGuard Defense.</p>
+                <div class="flex space-x-8">
+                    <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-400">Security Commitment</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Stats Counter
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        menuBtn.addEventListener('click', () => {
+            // Mobile menu logic here
+            alert("Menu toggled. In a production environment, this would open a smooth overlay.");
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroVis = document.querySelector('.hero-gradient');
+            if (heroVis) {
+                heroVis.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
